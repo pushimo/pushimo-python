@@ -3,10 +3,12 @@
 The official Python library for the [Pushimo](https://pushimo.com) API. Send notifications from your
 Python applications, scripts, cron jobs and servers to your own connected phones.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pushimo-python-demo-dark.svg">
   <img alt="Python code sends a push through the Pushimo API to your phone" src="assets/pushimo-python-demo-light.svg" width="100%">
 </picture>
+</p>
 
 ```python
 from pushimo import Pushimo
