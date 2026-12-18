@@ -3,6 +3,11 @@
 The official Python library for the [Pushimo](https://pushimo.com) API. Send notifications from your
 Python applications, scripts, cron jobs and servers to your own connected phones.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pushimo-python-demo-dark.svg">
+  <img alt="Python code sends a push through the Pushimo API to your phone" src="assets/pushimo-python-demo-light.svg" width="100%">
+</picture>
+
 ```python
 from pushimo import Pushimo
 
@@ -102,8 +107,10 @@ happens right after, asynchronously. The API does not report per-phone delivery.
 | `devices` | `Sequence[str]` | Up to 20 phone ids (`dev_…`, from `account()`). Unknown ids are ignored; if none can receive push, every phone receives it. |
 | `idempotency_key` | `str` | Optional. Your own retry key (see below). |
 
-Text is stored as plain text: the API removes HTML tags and turns `<a href="…">text</a>` into
-`text (…)`. Length limits apply after that cleaning, so they are checked by the API, not locally.
+Formatting: `message` may use `<b>`/`<strong>`, `<i>`/`<em>`, `<u>`, `<p>`, `<br>` and `<a href="https://…">`
+links (http/https only). Every other tag is removed by the API, and links show only their text in the apps.
+The API also keeps a plain-text copy for lock screens. Length limits apply after that cleaning, so they are
+checked by the API, not locally.
 
 One accepted send counts as one notification against your monthly quota, however many phones
 receive it. Rejected and deduplicated sends are not counted.
